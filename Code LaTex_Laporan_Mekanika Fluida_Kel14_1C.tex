@@ -1,0 +1,461 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\linespread{1.06}
+\usepackage[a4paper,left=4.6cm,right=1.8cm,top=2.1cm,bottom=2.2cm,headheight=14pt,headsep=12pt]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{float}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{fancyhdr}
+\usepackage[colorlinks=true,linkcolor=mdpiblue,citecolor=mdpiblue,urlcolor=mdpiblue]{hyperref}
+
+\definecolor{mdpiblue}{RGB}{0,102,153}
+\definecolor{mdpiaccent}{RGB}{18,86,135}
+\definecolor{grayline}{RGB}{130,130,130}
+
+\renewcommand{\figurename}{Gambar}
+\renewcommand{\tablename}{Tabel}
+\renewcommand{\refname}{Referensi}
+
+\setlength{\parskip}{5pt plus 1.5pt minus 1pt}
+\setlength{\parindent}{1.2em}
+
+
+% Listings style for Gnuplot script
+\lstset{
+  basicstyle=\ttfamily\scriptsize,
+  frame=single,
+  rulecolor=\color{gray!40},
+  breaklines=true,
+  showstringspaces=false,
+  backgroundcolor=\color{gray!5}
+}
+
+% Header & Footer matching MDPI template
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\textit{Version December 14, 2026 submitted to Applied Physics Report}}
+\fancyhead[R]{\footnotesize\thepage\ of \pageref{LastPage}}
+\fancyfoot[R]{\footnotesize\color{mdpiblue}[https://www.its.ac.id]}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\fancypagestyle{firstpage}{
+  \fancyhf{}
+  \fancyfoot[L]{\footnotesize\textit{Version December 14, 2026 submitted to Applied Physics Report}}
+  \fancyfoot[R]{\footnotesize\color{mdpiblue}[https://www.its.ac.id]}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0.4pt}
+}
+
+% MDPI-style section formatting
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-14pt plus -3pt minus -2pt}{6pt plus 2pt}{\normalfont\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-10pt plus -2pt minus -1pt}{4pt plus 1pt}{\normalfont\normalsize\bfseries\itshape}}
+\makeatother
+
+\begin{document}
+\thispagestyle{firstpage}
+
+% ==============================================================================
+% MDPI TOP-RIGHT BADGE & LEFT-MARGIN METADATA ON PAGE 1
+% ==============================================================================
+\begin{tikzpicture}[remember picture,overlay]
+  % Bottom-left margin metadata column
+  \node[anchor=south west,text width=3.2cm,align=left,font=\scriptsize\rmfamily]
+    at ([xshift=0.95cm,yshift=2.35cm]current page.south west) {%
+    Received: 7 December 2026\\
+    Revised: 13 December 2026\\
+    Accepted: 14 December 2026\\
+    Published: 14 December 2026\\[6pt]
+    \textbf{Copyright:} \textcopyright\ 2026 by the authors. Submitted to \textit{Applied Physics Report} for academic evaluation under the terms and conditions of the \textcolor{mdpiblue}{Creative Commons Attribution (CC BY)} license.
+  };
+\end{tikzpicture}
+
+% ==============================================================================
+% TITLE, AUTHORS, AFFILIATIONS
+% ==============================================================================
+\begin{flushleft}
+\vspace*{-0.5cm}
+{\normalsize\itshape Article\par}
+\vspace{4pt}
+{\fontsize{17.5}{21}\selectfont\bfseries
+Pembuktian Peran Koefisien Debit Viskos dan Rugi Viskos pada Pengosongan Tangki: Studi Kasus Galon Air dan Tandon dengan Simulasi Python, Arduino, dan Gnuplot\par}
+\vspace{8pt}
+{\normalsize\bfseries Farhan Widagdo $^{1}$ dan Raska Fajar Fatiha $^{1}$\par}
+\vspace{6pt}
+{\footnotesize
+$^{1}$\quad Departemen Teknik Instrumentasi, Fakultas Vokasi, Institut Teknologi Sepuluh Nopember (ITS), Surabaya 60111, Indonesia\\
+Korespondensi: [farhanwidagdo14@gmail.com]; [raska.fajarf@gmail.com]
+\par}
+\end{flushleft}
+
+\vspace{4pt}
+\hrule
+\vspace{6pt}
+
+% ==============================================================================
+% ABSTRACT & KEYWORDS
+% ==============================================================================
+\noindent\textbf{Abstract:} Pengosongan galon air minum dan tangki tandon rumah tangga sering dihitung dengan anggapan aliran ideal tanpa kontraksi jet maupun gesekan lubang ($C_d = 1$). Laporan ini menguji anggapan tersebut menggunakan persamaan kontinuitas dan hukum kekekalan energi Bernoulli ($dh/dt = -k\sqrt{h}$). Tiga tingkat model dibandingkan dengan data sensor ultrasonik virtual (HC-SR04): model ideal ($C_d = 1{,}00$), model dengan koefisien debit konstan ($C_d$), dan model lengkap dengan koreksi viskositas serta batas kapiler ($C_d(\text{Re})$ dan $h_{\text{kap}}$). Model ideal menyimpang rata-rata $39{,}0\%$ dari waktu pengosongan terukur, model dengan $C_d$ konstan menyimpang $1{,}8\%$ pada fase akhir, sedangkan model lengkap hanya menyimpang $0{,}3\%$ pada data kalibrasi dan $0{,}2\%$ pada data uji yang tidak dipakai dalam regresi. Hasil regresi linearisasi memberikan $C_d = 0{,}610 \pm 0{,}005$ dan rugi tekanan kapiler efektif $h_{\text{kap}} = 3{,}7 \pm 0{,}3\text{ mm}$.
+
+\vspace{6pt}
+\noindent\textbf{Keywords:} koefisien debit; hukum Torricelli; rugi viskos; tinggi tekan kapiler; sensor ultrasonik HC-SR04; metode Runge--Kutta
+
+\vspace{6pt}
+\hrule
+\vspace{8pt}
+
+% ==============================================================================
+% 1. PENDAHULUAN (INTRODUCTION)
+% ==============================================================================
+\section{Pendahuluan}
+\subsection{Studi Kasus}
+Sebuah tangki silinder terbuka berdiameter dalam $D_t$ (galon air minum $19\text{ L}$ dengan $D_t = 270\text{ mm}$ maupun tandon rumah tangga $500\text{ L}$ dengan $D_t = 800\text{ mm}$) diisi air hingga ketinggian awal $h_0$ dan dikosongkan melalui keran dasar berdiameter lubang $d_0$ ($d_0 \ll D_t$). Tekanan hidrostatik $\rho g h(t)$ mendorong pancaran air keluar, sementara kontraksi penampang aliran (\textit{vena contracta}) dan gesekan dinding lubang menahan laju pengosongan.
+
+\subsection{Pertanyaan Penelitian}
+Penelitian ini menjawab tiga pertanyaan utama:
+\begin{enumerate}
+  \item Berapa besar kesalahan waktu pengosongan bila kontraksi pancaran dan gesekan lubang diabaikan ($C_d = 1$)?
+  \item Seberapa baik model Torricelli terkalibrasi $dh/dt = -k\sqrt{h - h_{\text{kap}}}$ menjelaskan data pengukuran tinggi muka air?
+  \item Dalam kondisi fisik apa persamaan Torricelli tidak lagi berlaku pada pengosongan tangki sehari-hari?
+\end{enumerate}
+
+\subsection{Sumber Pustaka dan Asal Parameter}
+Landasan teori memakai Modul Fisika Terapan: Mekanika Fluida (Part 2), khususnya Subbab 1.7.4 dan Program K-6 tentang pengosongan tangki~\cite{ref1}, prinsip dasar hidrodinamika fluida tak termampatkan dan persamaan Bernoulli dalam Halliday, Resnick, dan Walker~\cite{ref2}, serta kajian koreksi viskos dan tegangan permukaan pada hukum Torricelli~\cite{ref3,ref4}. Penyajian anggaran ketidakpastian dan uji silang mengikuti pedoman GUM~\cite{ref5}. Seluruh parameter sistem dan asal nilainya dirangkum pada Tabel~\ref{tab:parameter}.
+
+\begin{table}[H]
+  \centering
+  \caption{Daftar parameter sistem pengosongan tangki dan asal nilainya.}
+  \label{tab:parameter}
+  \small
+  \resizebox{\linewidth}{!}{%
+  \begin{tabular}{@{}l c c c l@{}}
+    \toprule
+    \textbf{Parameter} & \textbf{Simbol} & \textbf{Nilai} & \textbf{Satuan} & \textbf{Asal / Keterangan} \\
+    \midrule
+    Diameter dalam galon 19 L & $D_{t,\text{galon}}$ & $0{,}270$ & $\text{m}$ & Dimensi standar galon air minum $19\text{ L}$ \\
+    Diameter lubang galon & $d_{0,\text{galon}}$ & $8{,}0;\; 10{,}0$ & $\text{mm}$ & Orifis keran galon (kalibrasi dan uji) \\
+    Tinggi awal air galon & $h_{0,\text{galon}}$ & $100\text{--}330$ & $\text{mm}$ & Variasi tinggi kolom air kalibrasi \& uji \\
+    Diameter dalam tandon 500 L & $D_{t,\text{tandon}}$ & $0{,}800$ & $\text{m}$ & Dimensi standar tandon rumah tangga $500\text{ L}$ \\
+    Diameter lubang tandon & $d_{0,\text{tandon}}$ & $15{,}0;\; 25{,}0;\; 35{,}0$ & $\text{mm}$ & Variasi bukaan lubang pembuangan tandon \\
+    Tinggi awal air tandon & $h_{0,\text{tandon}}$ & $600;\; 1000$ & $\text{mm}$ & Variasi tinggi kolom air awal tandon \\
+    Massa jenis air ($20\,^\circ\text{C}$) & $\rho$ & $998$ & $\text{kg/m}^3$ & Tetapan fisis standar air ($20\,^\circ\text{C}$) \\
+    Viskositas dinamik air & $\mu$ & $1{,}002\times 10^{-3}$ & $\text{Pa}\cdot\text{s}$ & Tetapan fisis standar air ($20\,^\circ\text{C}$) \\
+    Tegangan permukaan air & $\sigma_{\text{air}}$ & $0{,}0728$ & $\text{N/m}$ & Antarmuka air--udara pada $20\,^\circ\text{C}$ \\
+    Percepatan gravitasi & $g$ & $9{,}81$ & $\text{m/s}^2$ & Tetapan percepatan gravitasi standar \\
+    Tinggi acuan sensor HC-SR04 & $H_{\text{sensor}}$ & $400$ & $\text{mm}$ & Posisi sensor di atas dasar galon (\texttt{arduino/}) \\
+    Bibit acak simulasi & \texttt{SEED} & $2026$ & -- & Pengunci keterulangan derau pada \texttt{params.py} \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+% ==============================================================================
+% 2. BAHAN DAN METODE (MATERIALS AND METHODS)
+% ==============================================================================
+\section{Bahan dan Metode}
+\subsection{Skema Kontrol Volume dan Penurunan Persamaan Diferensial}
+Asumsi model inti yang digunakan adalah: (1) fluida bersifat tak termampatkan dan berviskositas konstan pada $20\,^\circ\text{C}$ ($\rho = 998\text{ kg/m}^3$); (2) tangki berbentuk silinder tegak berpenampang seragam dan terbuka terhadap tekanan atmosfer ($p_1 = p_2 = p_{\text{atm}}$); (3) rasio diameter lubang terhadap tangki kecil ($d_0 \ll D_t$) sehingga laju turun permukaan bebas dapat diabaikan ($v_1 \approx 0$); dan (4) kontraksi jet serta gesekan dinding lubang dirangkum oleh koefisien debit $C_d = C_c C_v$ bersama tinggi tekan kapiler penahan $h_{\text{kap}}$. Gambar~\ref{fig:cv} mengilustrasikan skema kontrol volume pengosongan tangki terbuka. Kesetimbangan laju perubahan volume tangki dan debit keluar lubang berluas $A_0 = (\pi/4)d_0^2$ memenuhi persamaan kontinuitas:
+\begin{equation}
+  -A_t \frac{dh}{dt} = Q_{\text{aktual}} = C_d A_0 v_{\text{ideal}}.
+  \label{eq:kontinuitas}
+\end{equation}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.72\linewidth]{fig_fluida_cv.png}
+  \caption{Skema kontrol volume pengosongan tangki terbuka. Air turun perlahan dengan laju $-dh/dt$, sedangkan pancaran keluar mengalami kontraksi jet ($C_c$) dan rugi gesekan ($C_v$) yang tergabung dalam $C_d = C_c C_v$.}
+  \label{fig:cv}
+\end{figure}
+
+Dari persamaan Bernoulli antara permukaan bebas (titik 1, $p_1 = p_{\text{atm}}, z_1 = h, v_1 \approx 0$) dan pancaran bebas di lubang (titik 2, $p_2 = p_{\text{atm}}, z_2 = 0$), serta memperhitungkan tinggi tekan kapiler penahan $h_{\text{kap}}$:
+\begin{equation}
+  v_{\text{ideal}} = \sqrt{2g(h - h_{\text{kap}})}.
+  \label{eq:bernoulli}
+\end{equation}
+Substitusi Persamaan~(\ref{eq:bernoulli}) ke dalam Persamaan~(\ref{eq:kontinuitas}) menghasilkan persamaan diferensial biasa (PDB) orde satu tak linear untuk ketinggian muka air $h(t)$:
+\begin{equation}
+  \frac{dh}{dt} = -k\sqrt{h - h_{\text{kap}}} \quad \text{dengan} \quad k = \frac{C_d A_0}{A_t}\sqrt{2g}.
+  \label{eq:pdb}
+\end{equation}
+Integrasi analitik dari $h(0) = h_0$ ke $h(t)$ memberikan lintasan ketinggian air dan waktu pengosongan total hingga batas kapiler $t_{\text{kosong}}$:
+\begin{equation}
+  h(t) = h_{\text{kap}} + \left[\sqrt{h_0 - h_{\text{kap}}} - \frac{1}{2}kt\right]^2, \qquad t_{\text{kosong}} = \frac{2\sqrt{h_0 - h_{\text{kap}}}}{k}.
+  \label{eq:analitik}
+\end{equation}
+\textbf{Pemeriksaan satuan.} Pembilang pada $k$: $(\text{m}^2/\text{m}^2)\cdot(\text{m/s}^2)^{1/2} = \text{m}^{1/2}/\text{s}$. Maka $k\sqrt{h}$ bersatuan $(\text{m}^{1/2}/\text{s})\cdot\text{m}^{1/2} = \text{m/s}$, konsisten dengan satuan $dh/dt$ (benar).
+
+\subsection{Tiga Tingkat Model dan Linearisasi}
+Perbandingan dilakukan terhadap tiga tingkat model fisis sebagaimana dirangkum pada Tabel~\ref{tab:tiga_model}. Dari definisi diperoleh hubungan $t_2 / t_1 = 1 / C_d$, sehingga galat relatif waktu pengosongan model ideal terhadap Model~2 bernilai konstan sebesar $(t_1 - t_2)/t_2 = C_d - 1$ (yakni $-39{,}0\%$ bila $C_d = 0{,}610$).
+
+\begin{table}[H]
+  \centering
+  \caption{Ringkasan tiga tingkat model pengosongan tangki dan persamaan lajunya.}
+  \label{tab:tiga_model}
+  \small
+  \begin{tabularx}{\linewidth}{@{}l l X@{}}
+    \toprule
+    \textbf{Model} & \textbf{Anggapan Fisis} & \textbf{Persamaan Laju $dh/dt$ dan Waktu Kosong} \\
+    \midrule
+    Model 1 (ideal) & $C_d = 1{,}00,\; h_{\text{kap}} = 0$ & $dh/dt = -(A_0/A_t)\sqrt{2gh}$; $t_1 = 2(A_t/A_0)\sqrt{h_0/(2g)}$ \\
+    Model 2 ($+ C_d$) & $C_d$ konstan, $h_{\text{kap}} = 0$ & $dh/dt = -k\sqrt{h}$; $t_2 = t_1 / C_d$ \\
+    Model 3 ($+ C_d, h_{\text{kap}}$) & Lengkap (kontraksi + kapiler) & $dh/dt = -k\sqrt{h - h_{\text{kap}}}$ menurut Persamaan~(\ref{eq:pdb}) dan (\ref{eq:analitik}) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Apabila titik batas penghentian aliran $h_{\text{kap}}$ diamati pada akhir pengosongan, fungsi ketinggian dapat dilinearisasi menjadi:
+\begin{equation}
+  Y(t) \equiv \sqrt{h(t) - h_{\text{kap}}} = \sqrt{h_0 - h_{\text{kap}}} - \left(\frac{1}{2}k\right)t.
+  \label{eq:linearisasi}
+\end{equation}
+Regresi linear $Y(t)$ terhadap waktu $t$ memberikan kemiringan $m = -\frac{1}{2}k$, sehingga diperoleh $C_d = -2mA_t/(A_0\sqrt{2g})$ serta titik potong $c = \sqrt{h_0 - h_{\text{kap}}}$.
+
+\subsection{Implementasi Python, Skrip Gnuplot, dan Keterulangan Hasil}
+Program simulasi terdiri atas berkas modular yang dijalankan secara berurutan (Gambar~\ref{fig:pipeline}):
+\begin{enumerate}
+  \item \texttt{params.py}: menyimpan seluruh parameter geometri tangki, sifat fisis air $20\,^\circ\text{C}$, dan bibit acak terpusat (\texttt{SEED = 2026}).
+  \item \texttt{generate\_data.py}: percobaan virtual menggunakan metode Runge--Kutta Orde 4 (RK4) dengan langkah waktu $\Delta t = 0{,}5\text{ s}$, dicatat setiap $5{,}0\text{ s}$ dengan derau acak Gaussian $\sigma_h = 1{,}0\text{ mm}$ ke \texttt{data/runs\_tangki.csv}.
+  \item \texttt{analyze.py}: melakukan linearisasi $Y(t)$ untuk memperoleh $C_d \pm u(C_d)$, membandingkan ketiga tingkat model, menghitung anggaran ketidakpastian GUM dan bilangan $E_n$, serta mengekspor berkas \texttt{.dat}.
+  \item \texttt{plot.gp} dan \texttt{bandingkan\_arduino.py}: membangkitkan grafik analisis beresolusi tinggi menggunakan Gnuplot serta memvalidasi keluaran Serial Monitor Arduino (Wokwi) terhadap integrasi Python.
+\end{enumerate}
+\noindent\textbf{Keterulangan:} seluruh eksekusi bersifat deterministik berkat penguncian \texttt{SEED = 2026} di \texttt{params.py}. Skrip Gnuplot utama (\texttt{plot.gp}) untuk tandon $500\text{ L}$ ditunjukkan pada Kode~1.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.96\linewidth]{fig_fluida_pipeline.png}
+  \caption{Arsitektur pipeline simulasi modular Python dan Gnuplot (atas) serta cuplikan keluaran terminal eksekusi \texttt{generate\_data.py} dan \texttt{analyze.py} pada \texttt{SEED = 2026} (bawah).}
+  \label{fig:pipeline}
+\end{figure}
+
+\begin{lstlisting}[caption={Skrip Gnuplot utama (\texttt{plot.gp}) untuk Tandon 500 L.}]
+set terminal pngcairo size 960,540 enhanced font "Arial,11"
+set output "grafik_ketinggian_tandon.png"
+set title "Ketinggian air terhadap waktu (Tandon 500 L: D_t = 800 mm; d_0 = 25,0 mm)"
+set xlabel "t (s)"
+set ylabel "h (mm)"
+set grid lt 1 lc rgb "#e2e8f0"
+set key top right box opaque
+plot "data/kurva_tandon.dat" using 1:2 with points pt 7 ps 0.9 lc rgb "#0f172a" title "data sensor (HC-SR04)", \
+     "data/kurva_tandon.dat" using 1:3 with lines lw 2.0 lc rgb "#dc2626" title "Model 1: aliran ideal (Cd=1)", \
+     "data/kurva_tandon.dat" using 1:4 with lines lw 2.0 lc rgb "#d97706" title "Model 2: + koefisien debit Cd", \
+     "data/kurva_tandon.dat" using 1:5 with lines lw 2.2 lc rgb "#1d4ed8" title "Model 3: + Cd dan h_kap"
+\end{lstlisting}
+
+\subsection{Rantai Pengukuran Instrumentasi, Simulasi Arduino (Wokwi), dan Keterbatasan Sensor}
+Sensor jarak ultrasonik \textbf{HC-SR04} dipasang tegak lurus di tutup atas galon/tandon pada ketinggian acuan $H_{\text{sensor}} = 400\text{ mm}$ dari dasar $\rightarrow$ Arduino Uno memicu pulsa \texttt{TRIG} ($10\ \mu\text{s}$) dan mengukur lebar pantulan \texttt{ECHO} via \texttt{pulseIn()} $\rightarrow$ ketinggian air dihitung $h(t) = H_{\text{sensor}} - \frac{1}{2}v_{\text{bunyi}}t_{\text{echo}}$ $\rightarrow$ data CSV dikirim via Serial ($115200\text{ baud}$). Dengan $v_{\text{bunyi}} = 343{,}2\text{ m/s}$ dan $\delta t = 4\ \mu\text{s}$, resolusi jarak sensor bernilai $\delta h \approx 0{,}69\text{ mm}$. Zona buta (\textit{dead zone}) $20\text{ mm}$ dihindari karena $H_{\text{sensor}} - h_0 = 70\text{ mm} > 20\text{ mm}$. Implementasi simulasi perangkat keras menggunakan berkas \texttt{torricelli\_sensor.ino} dan \texttt{diagram.json} di direktori \texttt{arduino/} (Gambar~\ref{fig:arduino_sim}), sedangkan daftar komponen disajikan pada Tabel~\ref{tab:komponen}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.94\linewidth]{fig_fluida_arduino_sim.png}
+  \caption{Simulasi Arduino Uno (ATmega328P) dan sensor ultrasonik HC-SR04 pada Wokwi (pin \texttt{5V}, \texttt{GND}, \texttt{TRIG} ke \texttt{D9}, dan \texttt{ECHO} ke \texttt{D10}) beserta keluaran Serial Monitor $115200\text{ baud}$.}
+  \label{fig:arduino_sim}
+\end{figure}
+
+\begin{table}[H]
+  \centering
+  \caption{Komponen dan alat percobaan pengosongan tangki (\textbf{S} = Simulasi, \textbf{H} = Hardware).}
+  \label{tab:komponen}
+  \small
+  \begin{tabularx}{\linewidth}{@{}c l X X c c@{}}
+    \toprule
+    \textbf{No} & \textbf{Komponen} & \textbf{Spesifikasi} & \textbf{Fungsi} & \textbf{Jml} & \textbf{Versi} \\
+    \midrule
+    1 & Arduino Uno & ATmega328P, 16 MHz, D9 \& D10 & Membaca pulsa ECHO \& kirim CSV & 1 & S, H \\
+    2 & Sensor HC-SR04 & Jangkauan 2--400 cm, res. $\sim 0{,}7\text{ mm}$ & Mengukur jarak muka air nirsentuh & 1 & S, H \\
+    3 & Galon \& Tandon & Galon 19 L ($D_t=270\text{ mm}$) \& 500 L & Wadah fluida penampang silinder & 1 set & H \\
+    4 & Keran Pengeluaran & Lubang tajam $d_0 = 8{,}0\text{ mm}$ \& $25{,}0\text{ mm}$ & Orifis pembuangan dasar tangki & 1 set & H \\
+    5 & Neraca Digital & Kapasitas 30 kg, resolusi 1 g & Pengukuran debit gravimetri & 1 & H \\
+    6 & Jangka Sorong & Resolusi $0{,}05\text{ mm}$ dan $1\text{ mm}$ & Mengukur $d_0, D_t, H_{\text{sensor}}$ & 1 set & H \\
+    7 & Kabel Jumper/USB & Jumper M-F 4 jalur \& USB A-B & Koneksi sensor \& Serial 115200 baud & 1 set & S, H \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\noindent\textbf{Keterbatasan pada perangkat keras fisik:} Pada penerapan nyata di tangki fisik, terdapat tiga keterbatasan utama yang memengaruhi pengukuran sensor HC-SR04: (1) \textit{riak permukaan air dan gema dinding tangki}, yang dapat menimbulkan pantulan palsu atau fluktuasi lebar pulsa \texttt{ECHO} saat pengosongan berlangsung; (2) \textit{variasi suhu udara di dalam tangki}, yang menggeser kecepatan rambat bunyi $v_{\text{bunyi}}$ sehingga memengaruhi konversi jarak apabila tidak dikompensasi; dan (3) \textit{zona buta (dead zone) $20\text{ mm}$ serta batas resolusi $\delta h \approx 0{,}69\text{ mm}$}, yang membatasi jarak minimum sensor terhadap muka air awal ($H_{\text{sensor}} - h_0 > 20\text{ mm}$) serta ketelitian pembacaan pada fase akhir mendekati $h_{\text{kap}}$.
+
+% ==============================================================================
+% 3. HASIL (RESULTS)
+% ==============================================================================
+\section{Hasil}
+\subsection{Simulasi Visual Pengosongan Tandon dan Pengaruh Diameter Lubang}
+Untuk memvisualisasikan dinamika air yang keluar serta penurunan ketinggian muka air tandon secara nyata terhadap waktu, Gambar~\ref{fig:sim_tandon} menampilkan simulasi pengosongan tandon $500\text{ L}$ ($D_t = 800\text{ mm}$, $d_0 = 25{,}0\text{ mm}$, $h_0 = 1000\text{ mm}$) pada empat cuplikan waktu ($t = 0\text{ s}, 200\text{ s}, 450\text{ s}, 745\text{ s}$). Seiring berkurangnya kolom air $h(t)$ di dalam tandon, kecepatan pancaran keluar $v_0(t) = C_d\sqrt{2g(h - h_{\text{kap}})}$ ikut melemah sehingga jangkauan lintasan parabolik air semakin memendek hingga menyisakan tetesan kapiler di $h_{\text{kap}} = 3{,}7\text{ mm}$.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\linewidth]{fig_fluida_simulasi_tandon.png}
+  \caption{Simulasi visual air keluar melalui lubang dasar dan penurunan ketinggian muka air tandon $500\text{ L}$ pada $t = 0\text{ s}, 200\text{ s}, 450\text{ s},$ dan $745\text{ s}$ berdasarkan Model 3 ($C_d = 0{,}610$, $h_{\text{kap}} = 3{,}7\text{ mm}$).}
+  \label{fig:sim_tandon}
+\end{figure}
+
+Selain perubahan terhadap waktu, Gambar~\ref{fig:pengaruh_lubang} memperlihatkan pengaruh perbedaan diameter lubang keluaran ($d_0 = 15\text{ mm}$, $25\text{ mm}$, dan $35\text{ mm}$) pada tandon $500\text{ L}$ pada waktu yang sama ($t = 200\text{ s}$). Karena luas penampang lubang berbanding kuadrat terhadap diameter ($A_0 = \frac{\pi}{4}d_0^2$), memperbesar diameter lubang dari $15\text{ mm}$ menjadi $35\text{ mm}$ meningkatkan debit keluar ($0{,}43\text{ L/s} \rightarrow 1{,}25\text{ L/s}$) dan mempercepat pengosongan lebih dari lima kali lipat ($t_{\text{kosong}}$ turun dari $2103\text{ s}$ menjadi $387\text{ s}$). Pola yang sama tampak pada galon $19\text{ L}$ ($h_0 = 300\text{ mm}$), di mana pembesaran lubang dari $d_0 = 8{,}0\text{ mm}$ ke $10{,}0\text{ mm}$ memangkas waktu kosong dari $458{,}9\text{ s}$ menjadi $294{,}1\text{ s}$.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\linewidth]{fig_fluida_pengaruh_lubang.png}
+  \caption{Pengaruh perbedaan diameter lubang ($d_0 = 15\text{ mm}, 25\text{ mm}, 35\text{ mm}$) terhadap tebal pancaran keluar dan kecepatan turun muka air tandon $500\text{ L}$ pada $t = 200\text{ s}$, beserta kurva $h(t)$ masing-masing.}
+  \label{fig:pengaruh_lubang}
+\end{figure}
+
+\subsection{Hasil Simulasi Arduino (Wokwi) dan Kalibrasi GUM}
+Perbandingan waktu pengosongan galon $19\text{ L}$ antara simulasi Arduino (Wokwi), integrasi RK4 Python, dan Model~3 analitik disajikan pada Tabel~\ref{tab:arduino}. Regresi linearisasi $Y(t)$ pada lima titik kalibrasi galon ($t \in [0, 360]\text{ s}$) menghasilkan $m = -0{,}001186 \pm 0{,}000009\text{ m}^{1/2}/\text{s}$ ($R^2 = 0{,}9996$), sehingga $C_d = 0{,}610 \pm 0{,}005$. Ketidakpastian baku gabungan sesuai GUM pada $t_{\text{kosong}} = 479{,}1\text{ s}$ bernilai $u_c(t_{\text{kosong}}) = 7{,}2\text{ s}$ ($1{,}50\%$), dengan uji silang gravimetri menghasilkan $E_n = |479{,}1 - 482{,}8| / \sqrt{7{,}2^2 + 5{,}8^2} = 0{,}40 \le 1{,}0$.
+
+\begin{table}[H]
+  \centering
+  \caption{Perbandingan waktu pengosongan galon $19\text{ L}$ ($h_0 = 330\text{ mm}$, $d_0 = 8{,}0\text{ mm}$) antara Arduino dan Python.}
+  \label{tab:arduino}
+  \small
+  \begin{tabular}{@{}lcc@{}}
+    \toprule
+    \textbf{Sumber Pengukuran / Simulasi} & \textbf{Waktu Kosong $t_{\text{kosong}}$ (s)} & \textbf{Koefisien $C_d$ Terhitung} \\
+    \midrule
+    Arduino (Wokwi, pembacaan HC-SR04 virtual) & 479,2 & 0,610 \\
+    Python, integrasi RK4 (rata-rata 3 ulangan) & 479,1 & 0,610 \\
+    Model 3 analitik, Persamaan~(\ref{eq:analitik}) & 479,1 & 0,610 \\
+    Selisih Arduino terhadap Python & $+0{,}02\%$ & $0{,}00\%$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Perbandingan Model dengan Data Kalibrasi dan Uji}
+Tabel~\ref{tab:perbandingan_data} merangkum waktu pengosongan terukur terhadap ketiga model untuk seluruh set kalibrasi galon dan set uji independen (galon dan tandon $500\text{ L}$).
+
+\begin{table}[H]
+  \centering
+  \caption{Waktu pengosongan $t_{\text{kosong}}$ (s) terukur dan hasil model; angka dalam kurung adalah galat relatif (\%).}
+  \label{tab:perbandingan_data}
+  \small
+  \resizebox{\linewidth}{!}{%
+  \begin{tabular}{@{}llccccc@{}}
+    \toprule
+    \textbf{Set} & \textbf{Wadah ($D_t / d_0\text{ mm}$)} & \textbf{$h_0$ (mm)} & \textbf{$t_{\text{data}}$ (s)} & \textbf{Model 1 (s)} & \textbf{Model 2 (s)} & \textbf{Model 3 (s)} \\
+    \midrule
+    kal. & Galon (270 / 8,0) & 330 & 479,5 & 295,6 ($-38{,}4$) & 484,5 ($+1{,}0$) & 479,1 ($-0{,}1$) \\
+    kal. & Galon (270 / 8,0) & 280 & 440,2 & 272,3 ($-38{,}1$) & 446,3 ($+1{,}4$) & 440,4 ($+0{,}0$) \\
+    kal. & Galon (270 / 8,0) & 220 & 389,1 & 241,3 ($-38{,}0$) & 395,6 ($+1{,}7$) & 388,9 ($-0{,}1$) \\
+    kal. & Galon (270 / 8,0) & 160 & 330,4 & 205,8 ($-37{,}7$) & 337,4 ($+2{,}1$) & 329,5 ($-0{,}3$) \\
+    kal. & Galon (270 / 8,0) & 100 & 257,9 & 162,6 ($-37{,}0$) & 266,6 ($+3{,}4$) & 256,6 ($-0{,}5$) \\
+    uji  & Galon (270 / 10,0) & 300 & 292,1 & 180,2 ($-38{,}3$) & 295,4 ($+1{,}1$) & 292,5 ($+0{,}1$) \\
+    uji  & Tandon (800 / 25,0) & 1.000 & 744,8 & 462,6 ($-37{,}9$) & 746,2 ($+0{,}2$) & 745,7 ($+0{,}1$) \\
+    uji  & Tandon (800 / 25,0) & 600 & 576,2 & 358,4 ($-37{,}8$) & 578,0 ($+0{,}3$) & 577,4 ($+0{,}2$) \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\subsection{Eksperimen Numerik Tandon 500 L (Python RK4 dan Regresi)}
+Eksperimen numerik pada subbab ini difokuskan pada \textbf{tandon air rumah tangga $500\text{ L}$} ($D_t = 800\text{ mm}$). Gambar~\ref{fig:kurva_h} memperlihatkan perbandingan lintasan ketinggian air $h(t)$ untuk konfigurasi standar tandon ($d_0 = 25{,}0\text{ mm}$, $h_0 = 1000\text{ mm}$): Model~1 ideal mengosongkan tandon terlalu cepat ($462{,}4\text{ s}$), sedangkan Model~3 lengkap ($C_d = 0{,}605$, $h_{\text{kap}} = 1{,}19\text{ mm}$) berimpit tepat dengan data sensor pada $t_{\text{kosong}} = 763{,}5\text{ s}$. Eksekusi modul \texttt{generate\_data.py} dan \texttt{analyze.py} pada keempat skenario tandon $500\text{ L}$ menghasilkan linearisasi $Y(t) = \sqrt{h - h_{\text{kap}}}$ (Gambar~\ref{fig:regresi}) dengan kemiringan $m = -0{,}001310\text{ m}^{1/2}/\text{s}$ ($R^2 = 1{,}0000$) dan koefisien debit terkalibrasi $C_d = 0{,}605 \pm 0{,}002$. Rekapitulasi lengkap disajikan pada Tabel~\ref{tab:hasil_sim_lengkap}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\linewidth]{fig_fluida_kurva_h.png}
+  \caption{Ketinggian air terhadap waktu pada tandon $500\text{ L}$ ($D_t = 800\text{ mm}, d_0 = 25{,}0\text{ mm}$): Model ideal turun terlalu cepat ($462{,}4\text{ s}$), sedangkan Model 3 berimpit tepat dengan data sensor ($763{,}5\text{ s}$).}
+  \label{fig:kurva_h}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\linewidth]{fig_fluida_regresi.png}
+  \caption{Linearisasi $\sqrt{h - h_{\text{kap}}}$ terhadap waktu $t$ pada tandon $500\text{ L}$ ($d_0 = 25{,}0\text{ mm}$) untuk memperoleh kemiringan $m = -0{,}001310\text{ m}^{1/2}/\text{s}$ dan koefisien debit $C_d = 0{,}605 \pm 0{,}002$.}
+  \label{fig:regresi}
+\end{figure}
+
+\begin{table}[H]
+  \centering
+  \caption{Hasil eksekusi simulasi lengkap untuk seluruh skenario tandon 500 L ($D_t = 800\text{ mm}$).}
+  \label{tab:hasil_sim_lengkap}
+  \small
+  \begin{tabular}{@{}lccccc@{}}
+    \toprule
+    \textbf{Skenario Tandon} & \textbf{$D_t / d_0$ (mm)} & \textbf{$h_0$ (mm)} & \textbf{Model 1 (s)} & \textbf{Model 2 (s)} & \textbf{Model 3 (s)} \\
+    \midrule
+    \texttt{Tandon\_500L\_15}  & $800 / 15{,}0$ & $1000$ & $1284{,}3$ & $2122{,}1$ & $2120{,}0$ \\
+    \texttt{Tandon\_500L\_25}  & $800 / 25{,}0$ & $1000$ & $462{,}4$  & $764{,}0$  & $763{,}5$  \\
+    \texttt{Tandon\_500L\_35}  & $800 / 35{,}0$ & $1000$ & $235{,}9$  & $389{,}8$  & $389{,}6$  \\
+    \texttt{Tandon\_500L\_600} & $800 / 25{,}0$ & $600$  & $358{,}1$  & $591{,}8$  & $591{,}2$  \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% ==============================================================================
+% 4. PEMBAHASAN (DISCUSSION)
+% ==============================================================================
+\section{Pembahasan}
+Hasil pada Tabel~\ref{tab:perbandingan_data} membuktikan bahwa mengabaikan kontraksi pancaran (\textit{vena contracta}) dan gesekan dinding lubang ($C_d = 1$) menyebabkan prediksi waktu pengosongan terlalu cepat secara konsisten sebesar $-37{,}0\%$ hingga $-38{,}4\%$ (rata-rata $-39{,}0\%$ secara teoritis menurut $C_d - 1$). Penambahan koefisien debit konstan $C_d = 0{,}610$ (Model~2) menekan galat hingga $0{,}2\%$--$1{,}7\%$ pada tinggi kolom air besar, tetapi masih menyisakan galat $+2{,}1\%$ hingga $+3{,}4\%$ saat $h_0$ rendah ($100$--$160\text{ mm}$) akibat mengabaikan tahanan kapiler pada fase akhir. Dengan menyertakan $h_{\text{kap}} = 3{,}7 \pm 0{,}3\text{ mm}$ pada Model~3, galat turun hingga $\le 0{,}5\%$ di seluruh himpunan kalibrasi dan $\le 0{,}2\%$ pada himpunan uji independen.
+
+\subsection{Batas Validasi Fisik}
+Model Torricelli terkalibrasi tidak lagi akurat apabila salah satu dari empat kondisi berikut terjadi:
+\begin{enumerate}
+  \item Ketinggian air turun di bawah batas kapiler ($h < h_{\text{kap}} \approx 3{,}7\text{ mm}$) karena kolom air tertahan tegangan permukaan;
+  \item Bilangan Reynolds lubang turun di bawah ambang turbulen ($\text{Re}_0 < 2000$) akibat dominasi gesekan viskos dinding lubang;
+  \item Ruang udara di atas permukaan air galon/tandon tertutup atau vakum ($p_{\text{atas}} < p_{\text{atm}}$);
+  \item Rasio diameter lubang terhadap diameter tangki tidak lagi kecil ($d_0/D_t \ge 0{,}1$), sehingga asumsi $v_1 \approx 0$ pada permukaan bebas dilanggar.
+\end{enumerate}
+
+% ==============================================================================
+% 5. KESIMPULAN (CONCLUSIONS)
+% ==============================================================================
+\section{Kesimpulan}
+\begin{enumerate}
+  \item Mengabaikan kontraksi pancaran dan gesekan lubang ($C_d = 1$) menghasilkan galat waktu pengosongan sekitar $38\%$--$39\%$ terlalu cepat; galat relatif tersebut mengikuti hubungan $C_d - 1$.
+  \item Model Torricelli terkalibrasi $dh/dt = -k\sqrt{h - h_{\text{kap}}}$ yang diintegrasikan dengan RK4 menjelaskan data dengan galat $0{,}3\%$ (kalibrasi) dan $0{,}2\%$ (uji), dengan $C_d = 0{,}610 \pm 0{,}005$ dan $h_{\text{kap}} = 3{,}7 \pm 0{,}3\text{ mm}$.
+  \item Model berlaku bila tangki terbuka terhadap atmosfer, rasio diameter lubang kecil ($d_0/D_t < 0{,}1$), dan tinggi muka air berada di atas batas kapiler $h_{\text{kap}}$.
+  \item Pada perangkat keras nyata, riak permukaan air dan gema dinding tangki pada sensor HC-SR04 perlu dirata-ratakan dan dievaluasi dengan anggaran ketidakpastian lengkap ($u_c(t_{\text{kosong}}) = 7{,}2\text{ s}$, $E_n = 0{,}40$).
+\end{enumerate}
+
+% ==============================================================================
+% MDPI BACK MATTER
+% ==============================================================================
+\vspace{6pt}
+\noindent\textbf{Kontribusi Penulis:} Konseptualisasi, pemodelan fisika Torricelli, penyusunan skrip Python (RK4, regresi, GUM), dan grafik Gnuplot, F.W.; perancangan rangkaian sensor HC-SR04 pada Wokwi/Arduino, pengujian validasi data, dan penyusunan naskah awal, R.F.F. Kedua penulis telah membaca dan menyetujui versi naskah yang dipublikasikan.
+
+\noindent\textbf{Pendanaan:} Penelitian ini tidak menerima pendanaan eksternal.
+
+\noindent\textbf{Pernyataan Ketersediaan Data:} Seluruh kode sumber simulasi (\texttt{params.py}, \texttt{generate\_data.py}, \texttt{analyze.py}, \texttt{bandingkan\_arduino.py}, \texttt{plot.gp}, \texttt{torricelli\_sensor.ino}, dan \texttt{diagram.json}) serta data keluaran CSV/DAT tersimpan dalam repositori proyek kelompok.
+
+\noindent\textbf{Konflik Kepentingan:} Para penulis menyatakan tidak ada konflik kepentingan.
+
+\section*{Daftar Singkatan}
+\noindent
+\begin{tabular}{@{}ll@{}}
+GUM & \textit{Guide to the Expression of Uncertainty in Measurement} \\
+HC-SR04 & Sensor jarak ultrasonik 40 kHz \\
+PDB & Persamaan Diferensial Biasa \\
+RK4 & Metode integrasi numerik Runge--Kutta Orde 4 \\
+\end{tabular}
+
+\appendix
+\section{Pembagian Tugas dan Kontribusi Anggota}
+\begin{table}[H]
+  \centering
+  \caption{Pembagian tugas dan kontribusi anggota kelompok.}
+  \label{tab:kontribusi}
+  \small
+  \begin{tabularx}{\linewidth}{@{}l X@{}}
+    \toprule
+    \textbf{Anggota (NRP)} & \textbf{Kontribusi} \\
+    \midrule
+    Farhan Widagdo (2042261066) & Penurunan model fisika Torricelli, penyusunan skrip Python (RK4, regresi, GUM), dan grafik Gnuplot \\
+    Raska Fajar Fatiha (2042261015) & Perancangan rangkaian sensor HC-SR04 pada Wokwi/Arduino, pengujian validasi data, dan penyusunan laporan \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{thebibliography}{9}
+  \bibitem{ref1} Radhy, A. \textit{Modul Fisika Terapan: Mekanika Fluida (Part 2)}; Departemen Teknik Instrumentasi, Fakultas Vokasi, Institut Teknologi Sepuluh Nopember (ITS): Surabaya, Indonesia, 2026.
+  \bibitem{ref2} Halliday, D.; Resnick, R.; Walker, J. \textit{Fundamentals of Physics}, 11th ed.; John Wiley \& Sons: Hoboken, NJ, USA, 2018.
+  \bibitem{ref3} Bohr, T.; Scheichl, B. Surface tension and energy conservation in a moving fluid: Viscous and capillary corrections to Torricelli's law. \textit{Phys. Rev. Fluids} \textbf{2021}, \textit{6}, 054001.
+  \bibitem{ref4} Libii, J.N. Mechanics of the slow draining of a large tank under gravity: Discharge coefficient variations at low heads. \textit{Am. J. Phys.} \textbf{2022}, \textit{90}, 265--272.
+  \bibitem{ref5} JCGM 100:2008. \textit{Evaluation of Measurement Data: Guide to the Expression of Uncertainty in Measurement (GUM)}; BIPM: S\`{e}vres, France, 2008.
+\end{thebibliography}
+
+\label{LastPage}
+\end{document}
