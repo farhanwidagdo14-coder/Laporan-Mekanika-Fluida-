@@ -1,0 +1,45 @@
+// torricelli_sensor.ino - Simulasi Pengosongan Tangki dengan Sensor Ultrasonik HC-SR04
+// Pin: TRIG -> D9, ECHO -> D10 | Baudrate: 115200
+
+const int PIN_TRIG = 9;
+const int PIN_ECHO = 10;
+const float H_SENSOR_MM = 400.0;     // Tinggi acuan sensor dari dasar tangki (mm)
+const float V_BUNYI_MM_US = 0.3432;  // Kecepatan bunyi 20 C = 343.2 m/s
+const unsigned long INTERVAL_MS = 5000;
+
+unsigned long lastSample = 0;
+
+float bacaJarakRata5Ping() {
+  float total = 0.0;
+  for (int i = 0; i < 5; i++) {
+    digitalWrite(PIN_TRIG, LOW);
+    delayMicroseconds(2);
+    digitalWrite(PIN_TRIG, HIGH);
+    delayMicroseconds(10);
+    digitalWrite(PIN_TRIG, LOW);
+    long durasi = pulseIn(PIN_ECHO, HIGH, 30000);
+    float jarak = 0.5 * V_BUNYI_MM_US * durasi;
+    total += jarak;
+    delay(25);
+  }
+  return total / 5.0;
+}
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(PIN_TRIG, OUTPUT);
+  pinMode(PIN_ECHO, INPUT);
+  Serial.println("t_s,h_mm");
+}
+
+void loop() {
+  unsigned long now = millis();
+  if (now - lastSample >= INTERVAL_MS) {
+    lastSample = now;
+    float jarak_mm = bacaJarakRata5Ping();
+    float h_mm = max(0.0f, H_SENSOR_MM - jarak_mm);
+    Serial.print(now / 1000.0, 1);
+    Serial.print(",");
+    Serial.println(h_mm, 2);
+  }
+}

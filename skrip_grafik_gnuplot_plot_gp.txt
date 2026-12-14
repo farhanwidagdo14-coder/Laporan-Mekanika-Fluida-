@@ -1,0 +1,24 @@
+# plot.gp - Skrip Gnuplot untuk Kurva Ketinggian Galon 19 L dan Perbandingan Lubang Tandon 500 L
+set terminal pngcairo size 960,540 enhanced font "Arial,11"
+set datafile missing "?"
+
+# 1. Grafik Galon 19 L (Model 1, 2, 3 vs Data HC-SR04)
+set output "grafik_ketinggian_tangki.png"
+set title "Ketinggian air terhadap waktu (Galon 19 L: D_t = 270 mm; d_0 = 8,0 mm)"
+set xlabel "t (s)"
+set ylabel "h (mm)"
+set grid lt 1 lc rgb "#e2e8f0"
+set key top right box opaque
+plot "data/kurva_galon.dat" using 1:2 with points pt 7 ps 0.9 lc rgb "#0f172a" title "data sensor (HC-SR04)", \
+     "data/kurva_galon.dat" using 1:3 with lines lw 2.0 lc rgb "#dc2626" title "Model 1: aliran ideal (Cd=1)", \
+     "data/kurva_galon.dat" using 1:4 with lines lw 2.0 lc rgb "#d97706" title "Model 2: + koefisien debit Cd", \
+     "data/kurva_galon.dat" using 1:5 with lines lw 2.2 lc rgb "#1d4ed8" title "Model 3: + Cd dan h_kap"
+
+# 2. Grafik Pengaruh Besar Lubang pada Tandon 500 L (d0 = 15, 25, 35 mm)
+set output "grafik_pengaruh_lubang_tandon.png"
+set title "Pengaruh Diameter Lubang Keluaran pada Tandon 500 L (D_t = 800 mm; h_0 = 1000 mm)"
+set xlabel "t (s)"
+set ylabel "h (mm)"
+plot "data/kurva_tandon.dat" using 1:2 with lines lw 2.2 lc rgb "#0284c7" title "Lubang Kecil (d_0 = 15 mm)", \
+     "data/kurva_tandon.dat" using 1:3 with lines lw 2.2 lc rgb "#1d4ed8" title "Lubang Standar (d_0 = 25 mm)", \
+     "data/kurva_tandon.dat" using 1:4 with lines lw 2.2 lc rgb "#dc2626" title "Lubang Besar (d_0 = 35 mm)"
